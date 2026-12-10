@@ -1,55 +1,57 @@
-# The java Version is the most stable then its the rust version
+# E_DX's Ultra Advanced System Discovery Tool
 
-# system_discovery
+A small menu-driven tool that shows system details, network interfaces and connected USB devices.
+The same tool is written in four languages, so pick whichever one you like.
 
-Welcome to the  system_discovery! This tool provides information about your system, including system details, network information, and more. You can choose from different versions of the script based on your preferred programming language.
+> **Linux only.** Every version reads from `/proc`, `/sys` and `/etc/os-release`.
 
-## Rust Version
+```
+1. Display System Information   OS, host name, kernel, CPU, cores, memory, uptime
+2. Display Network Information  interfaces, IPv4 and MAC addresses, traffic
+3. Display USB Devices          name, maker, vendor and product IDs
+4. Exit
+```
 
-The Rust version of the script provides detailed system information using the `sysinfo` crate. It displays system details, network information, USB devices, and more.
+## Rust (`rust/`)
 
-To run the Rust script:
+No extra crates needed, only the standard library.
 
-1. Make sure you have Rust installed.
-2. Clone this repository.
-3. Navigate to the Rust script directory: `cd rust_version`.
-4. Build and run the script: `cargo run`.
+```bash
+cd rust
+cargo run --release
+```
 
-## C++ Version
+## C++ (`cpp/`)
 
-The C++ version of the script displays system details, network information, USB devices, and more using standard C++ libraries.
+Standard C++17 plus Linux system calls, no extra libraries.
 
-To run the C++ script:
+```bash
+cd cpp
+cmake -B build && cmake --build build
+./build/SystemDiscoveryTool
+```
 
-1. Clone this repository.
-2. Navigate to the C++ script directory: `cd cpp_version`.
-3. Compile and run the script: `g++ system_discovery.cpp -o system_discovery && ./system_discovery`.
+Or without CMake: `g++ -std=c++17 -O2 src/system_discovery.cpp -o system_discovery`
 
-## Python Version
+## Python (`python/`)
 
-The Python version of the script uses the `psutil` and `netifaces` libraries to display system details, network information, USB devices, and more. It also uses the `pyusb` library for USB device detection (optional).
+Needs `psutil` (on Arch: `sudo pacman -S python-psutil`).
 
-To run the Python script:
+```bash
+cd python
+pip install -r requirements.txt
+python system_discovery.py
+```
 
-1. Make sure you have Python installed.
-2. Clone this repository.
-3. Navigate to the Python script directory: `cd python_version`.
-4. Install dependencies (if needed): `pip install -r requirements.txt`.
-5. Run the script: `python system_discovery.py`.
+## Java (`java/`)
 
-## Java Version 
+Shows system and network info (no USB section). Option 3 exits.
 
-The Java version of the script displays system details and network information without the USB device detection feature. It uses standard Java libraries.
-
-To run the Java script:
-
-1. Make sure you have the Java Development Kit (JDK) installed.
-2. Clone this repository.
-3. Navigate to the Java script directory: `cd java_version`.
-4. Compile the code: `javac AdvancedSystemDiscoveryTool.java`.
-5. Run the script: `java AdvancedSystemDiscoveryTool`.
-
-Feel free to choose the version that suits your preferences and enjoy exploring your system's details!
+```bash
+cd java
+javac AdvancedSystemDiscoveryTool.java
+java AdvancedSystemDiscoveryTool
+```
 
 ---
-Created by [EDX/Matt]
+Created by EDX/Matt
